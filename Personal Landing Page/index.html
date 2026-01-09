@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Rivera - Creative Developer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #6366f1;
+        --secondary: #8b5cf6;
+        --accent: #ec4899;
+        --dark: #0f172a;
+        --light: #f1f5f9;
+        --gray: #64748b;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: var(--dark);
+        color: var(--light);
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: all 0.3s;
+      }
+
+      nav.scrolled {
+        padding: 1rem 5%;
+        background: rgba(15, 23, 42, 0.95);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+      }
+
+      nav a {
+        color: var(--light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      nav a:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        transition: width 0.3s;
+      }
+
+      nav a:hover:after {
+        width: 100%;
+      }
+
+      /* Active nav link */
+      nav a.active {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      nav a.active:after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        overflow: hidden;
+      }
+
+      .hero:before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(99, 102, 241, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        top: -250px;
+        right: -250px;
+        animation: float 20s infinite;
+      }
+
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(236, 72, 153, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        bottom: -200px;
+        left: -200px;
+        animation: float 15s infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(50px, 50px) rotate(180deg);
+        }
+      }
+
+      .hero-content {
+        z-index: 1;
+        max-width: 800px;
+        padding: 2rem;
+      }
+
+      .hero img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 4px solid var(--primary);
+        margin-bottom: 2rem;
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+        animation: pulse 3s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 60px rgba(99, 102, 241, 0.8);
+        }
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .typewriter {
+        font-size: 1.5rem;
+        color: var(--gray);
+        min-height: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .cta-btn {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(10px);
+        }
+      }
+
+      /* Projects Section */
+      .projects {
+        padding: 6rem 5%;
+        background: var(--dark);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .filter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.75rem 1.5rem;
+        background: rgba(99, 102, 241, 0.1);
+        border: 2px solid var(--primary);
+        color: var(--light);
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .project-card {
+        background: rgba(30, 41, 59, 0.5);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.4s;
+        cursor: pointer;
+        border: 1px solid rgba(99, 102, 241, 0.1);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        border-color: var(--primary);
+      }
+
+      .project-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+
+      .project-card:hover .project-img {
+        transform: scale(1.1);
+      }
+
+      .project-info {
+        padding: 1.5rem;
+      }
+
+      .project-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--light);
+      }
+
+      .project-desc {
+        color: var(--gray);
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .project-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        padding: 0.4rem 0.8rem;
+        background: rgba(99, 102, 241, 0.2);
+        border-radius: 15px;
+        font-size: 0.85rem;
+        color: var(--primary);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox-content {
+        background: rgba(30, 41, 59, 0.95);
+        border-radius: 20px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .close-lightbox {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+        cursor: pointer;
+        color: var(--light);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.3);
+        transition: all 0.3s;
+      }
+
+      .close-lightbox:hover {
+        background: var(--accent);
+        transform: rotate(90deg);
+      }
+
+      .lightbox-img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 6rem 5%;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      }
+
+      .contact-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .contact-form {
+        background: rgba(30, 41, 59, 0.5);
+        padding: 2.5rem;
+        border-radius: 20px;
+        border: 1px solid rgba(99, 102, 241, 0.1);
+        margin-bottom: 3rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--light);
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(15, 23, 42, 0.5);
+        border: 2px solid rgba(99, 102, 241, 0.2);
+        border-radius: 10px;
+        color: var(--light);
+        font-family: inherit;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+      }
+
+      .submit-btn.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .social-link {
+        width: 50px;
+        height: 50px;
+        background: rgba(99, 102, 241, 0.1);
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s;
+      }
+
+      .social-link:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-5px) rotate(360deg);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+      }
+
+      /* Back to Top */
+      .back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 999;
+        box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+      }
+
+      .back-to-top.show {
+        display: flex;
+      }
+
+      .back-to-top:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6);
+      }
+
+      /* Fade in animation */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .typewriter {
+          font-size: 1.2rem;
+        }
+        nav ul {
+          gap: 1.5rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <img
+          src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+          alt="Profile"
+        />
+        <h1>Alex Rivera</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <a href="#projects" class="cta-btn">View My Work</a>
+      </div>
+      <div class="scroll-indicator">
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+      <h2 class="section-title fade-in">My Projects</h2>
+
+      <div class="filter-buttons fade-in">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Apps</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="mobile">Mobile</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="contact-container">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+
+        <form class="contact-form fade-in" id="contactForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+
+        <div class="social-links fade-in">
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">⚡</a>
+          <a href="#" class="social-link">📧</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-content">
+        <span class="close-lightbox" id="closeLightbox">×</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxDesc"></p>
+        <div id="lightboxTags"></div>
+      </div>
+    </div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <script>
+      // Projects Data
+      const projects = [
+        {
+          id: 1,
+          title: "E-Commerce Platform",
+          category: "web",
+          desc: "Full-stack online shopping platform with cart and payment integration",
+          tags: ["React", "Node.js", "MongoDB"],
+          img: "https://images.unsplash.com/photo-1557821552-17105176677c?w=600&h=400&fit=crop",
+        },
+        {
+          id: 2,
+          title: "Portfolio Redesign",
+          category: "design",
+          desc: "Modern portfolio website with smooth animations and interactions",
+          tags: ["Figma", "UI/UX", "CSS"],
+          img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop",
+        },
+        {
+          id: 3,
+          title: "Fitness Tracker App",
+          category: "mobile",
+          desc: "Mobile app for tracking workouts and nutrition goals",
+          tags: ["React Native", "Firebase", "API"],
+          img: "https://images.unsplash.com/photo-1461773518188-b3e86f98242f?w=600&h=400&fit=crop",
+        },
+        {
+          id: 4,
+          title: "Task Management System",
+          category: "web",
+          desc: "Collaborative project management tool with real-time updates",
+          tags: ["Vue.js", "WebSocket", "PostgreSQL"],
+          img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop",
+        },
+        {
+          id: 5,
+          title: "Brand Identity Suite",
+          category: "design",
+          desc: "Complete brand identity including logo, colors, and guidelines",
+          tags: ["Illustrator", "Branding", "Typography"],
+          img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=400&fit=crop",
+        },
+        {
+          id: 6,
+          title: "Weather Forecast App",
+          category: "mobile",
+          desc: "Beautiful weather app with location-based forecasts",
+          tags: ["Flutter", "API", "Dart"],
+          img: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=600&h=400&fit=crop",
+        },
+        {
+          id: 7,
+          title: "AI Chatbot Interface",
+          category: "web",
+          desc: "Intelligent chatbot with natural language processing",
+          tags: ["Python", "TensorFlow", "React"],
+          img: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=600&h=400&fit=crop",
+        },
+        {
+          id: 8,
+          title: "Restaurant Menu App",
+          category: "mobile",
+          desc: "Digital menu with ordering and payment capabilities",
+          tags: ["Swift", "iOS", "Stripe"],
+          img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop",
+        },
+      ];
+
+      // Typewriter Effect
+      const phrases = [
+        "Creative Developer",
+        "UI/UX Designer",
+        "Problem Solver",
+        "Tech Enthusiast",
+      ];
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeWriter() {
+        const el = document.getElementById("typewriter");
+        const current = phrases[phraseIndex];
+
+        if (isDeleting) {
+          el.textContent = current.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          el.textContent = current.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        if (!isDeleting && charIndex === current.length) {
+          setTimeout(() => (isDeleting = true), 2000);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+
+        setTimeout(typeWriter, isDeleting ? 50 : 100);
+      }
+
+      typeWriter();
+
+      // Render Projects
+      function renderProjects(filter = "all") {
+        const grid = document.getElementById("projectsGrid");
+        const filtered =
+          filter === "all"
+            ? projects
+            : projects.filter((p) => p.category === filter);
+
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+                <div class="project-card fade-in" data-id="${p.id}">
+                    <img src="${p.img}" alt="${p.title}" class="project-img">
+                    <div class="project-info">
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-desc">${p.desc}</p>
+                        <div class="project-tags">
+                            ${p.tags
+                              .map((tag) => `<span class="tag">${tag}</span>`)
+                              .join("")}
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+
+        observeElements();
+      }
+
+      // Filter Projects
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      // Lightbox
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".project-card")) {
+          const id = parseInt(e.target.closest(".project-card").dataset.id);
+          const project = projects.find((p) => p.id === id);
+
+          document.getElementById("lightboxImg").src = project.img;
+          document.getElementById("lightboxTitle").textContent = project.title;
+          document.getElementById("lightboxDesc").textContent = project.desc;
+          document.getElementById("lightboxTags").innerHTML = project.tags
+            .map((tag) => `<span class="tag">${tag}</span>`)
+            .join("");
+          document.getElementById("lightbox").classList.add("active");
+        }
+      });
+
+      document.getElementById("closeLightbox").addEventListener("click", () => {
+        document.getElementById("lightbox").classList.remove("active");
+      });
+
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") {
+          document.getElementById("lightbox").classList.remove("active");
+        }
+      });
+
+      // Form Submission
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector(".submit-btn");
+        btn.classList.add("loading");
+        btn.textContent = "Sending...";
+
+        setTimeout(() => {
+          btn.classList.remove("loading");
+          btn.textContent = "Message Sent!";
+          e.target.reset();
+
+          setTimeout(() => {
+            btn.textContent = "Send Message";
+          }, 2000);
+        }, 1500);
+      });
+
+      // Smooth Scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          // set active class on click
+          document
+            .querySelectorAll("nav a")
+            .forEach((a) => a.classList.remove("active"));
+          if (this.closest("nav")) this.classList.add("active");
+        });
+      });
+
+      // Scroll-spy: highlight nav link for section in view
+      const sections = document.querySelectorAll("section[id]");
+
+      function setActiveNav() {
+        const scrollPos = window.scrollY + 120; // header offset
+        let currentId = "";
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.id;
+          }
+        });
+
+        document.querySelectorAll("nav a").forEach((link) => {
+          link.classList.remove("active");
+          const href = link.getAttribute("href");
+          if (href === `#${currentId}`) link.classList.add("active");
+        });
+      }
+
+      window.addEventListener("scroll", setActiveNav);
+      window.addEventListener("load", setActiveNav);
+
+      // Navbar Scroll Effect
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 100);
+
+        // Back to Top Button
+        const btn = document.getElementById("backToTop");
+        btn.classList.toggle("show", window.scrollY > 500);
+      });
+
+      // Back to Top
+      document.getElementById("backToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Intersection Observer for Fade-in
+      function observeElements() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document
+          .querySelectorAll(".fade-in")
+          .forEach((el) => observer.observe(el));
+      }
+
+      // Initialize
+      renderProjects();
+      observeElements();
+    </script>
+  </body>
+</html>

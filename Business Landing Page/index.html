@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Digital - Creative Agency</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ff6b35;
+        --secondary: #004e89;
+        --accent: #f77f00;
+        --dark: #1a1a2e;
+        --light: #f5f5f5;
+        --gray: #6c757d;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, sans-serif;
+        background: var(--light);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      /* Sticky Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        background: transparent;
+        z-index: 1000;
+        transition: all 0.4s;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav.sticky {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      nav.sticky .logo {
+        color: white;
+        -webkit-text-fill-color: white;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2.5rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      nav a:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: var(--primary);
+        transition: width 0.3s;
+      }
+
+      nav a:hover:after {
+        width: 100%;
+      }
+
+      /* Active nav link */
+      nav a.active {
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      nav a.active:after {
+        width: 100%;
+      }
+
+      .cta-nav {
+        padding: 0.7rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 25px;
+        color: white !important;
+      }
+
+      .cta-nav:after {
+        display: none;
+      }
+
+      .cta-nav:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--dark) 0%,
+          var(--secondary) 100%
+        );
+        z-index: 1;
+      }
+
+      .animated-bg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 107, 53, 0.3) 0%,
+          transparent 70%
+        );
+        animation: float 20s infinite;
+      }
+
+      .circle:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .circle:nth-child(2) {
+        width: 400px;
+        height: 400px;
+        bottom: 10%;
+        right: 10%;
+        animation-delay: 5s;
+        background: radial-gradient(
+          circle,
+          rgba(247, 127, 0, 0.3) 0%,
+          transparent 70%
+        );
+      }
+
+      .circle:nth-child(3) {
+        width: 250px;
+        height: 250px;
+        top: 50%;
+        left: 50%;
+        animation-delay: 10s;
+        background: radial-gradient(
+          circle,
+          rgba(0, 78, 137, 0.3) 0%,
+          transparent 70%
+        );
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(100px, -100px) scale(1.1);
+        }
+        66% {
+          transform: translate(-100px, 100px) scale(0.9);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        padding: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 2.5rem;
+        opacity: 0.9;
+        animation: fadeInUp 1s ease 0.2s backwards;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        animation: fadeInUp 1s ease 0.4s backwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .btn {
+        padding: 1.2rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-secondary:hover {
+        background: white;
+        color: var(--dark);
+      }
+
+      /* Stats Section */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        padding: 4rem 5%;
+        background: white;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 3;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--gray);
+        font-size: 1.1rem;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 6rem 5%;
+        background: var(--light);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: var(--gray);
+        font-size: 1.2rem;
+        margin-bottom: 4rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .service-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        transform: scaleX(0);
+        transition: transform 0.4s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-card:hover:before {
+        transform: scaleX(1);
+      }
+
+      .service-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+        transition: transform 0.4s;
+      }
+
+      .service-card:hover .service-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .service-card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      .service-card p {
+        color: var(--gray);
+        line-height: 1.8;
+      }
+
+      /* Client Logos Carousel */
+      .clients {
+        padding: 6rem 5%;
+        background: white;
+      }
+
+      .carousel-container {
+        overflow: hidden;
+        position: relative;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .carousel-track {
+        display: flex;
+        gap: 4rem;
+        animation: scroll 30s linear infinite;
+      }
+
+      .carousel-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .client-logo {
+        height: 80px;
+        width: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--light);
+        border-radius: 15px;
+        padding: 1.5rem;
+        font-weight: 700;
+        color: var(--gray);
+        font-size: 1.3rem;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+
+      .client-logo:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Blog Section */
+      .blog {
+        padding: 6rem 5%;
+        background: var(--light);
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .blog-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s;
+        cursor: pointer;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .blog-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+
+      .blog-card:hover .blog-img {
+        transform: scale(1.1);
+      }
+
+      .blog-content {
+        padding: 2rem;
+      }
+
+      .blog-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .blog-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+        line-height: 1.4;
+      }
+
+      .blog-card p {
+        color: var(--gray);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      .read-more {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s;
+      }
+
+      .read-more:hover {
+        gap: 1rem;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 6rem 5%;
+        background: linear-gradient(
+          135deg,
+          var(--dark) 0%,
+          var(--secondary) 100%
+        );
+        text-align: center;
+        color: white;
+      }
+
+      .cta-section h2 {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-section p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 3rem 5%;
+        text-align: center;
+      }
+
+      footer p {
+        opacity: 0.7;
+      }
+
+      /* Fade-in Animation */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .hero p {
+          font-size: 1.1rem;
+        }
+        .hero-buttons {
+          flex-direction: column;
+        }
+        nav ul {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .services-grid,
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TODO: Replace placeholder brand (icon/text) with your real logo before publishing -->
+    <!-- Navigation -->
+    <nav id="navbar">
+      <a href="#" class="logo"
+        ><i class="fas fa-gem" aria-hidden="true"></i><span>jhanmmer</span></a
+      >
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact" class="cta-nav">Get Started</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <div class="animated-bg">
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1>Transform Your Digital Presence</h1>
+        <p>
+          We craft exceptional digital experiences that drive growth and
+          innovation for forward-thinking brands
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Start Your Project</a>
+          <a href="#services" class="btn btn-secondary">Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="stat-item">
+        <div class="stat-number" data-target="250">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="98">0</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">Team Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <h2 class="section-title fade-in">Our Services</h2>
+      <p class="section-subtitle fade-in">
+        We offer comprehensive digital solutions tailored to elevate your brand
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">🎨</div>
+          <h3>Brand Identity</h3>
+          <p>
+            Create memorable brand experiences with strategic design that
+            resonates with your audience and stands out in the market.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">💻</div>
+          <h3>Web Development</h3>
+          <p>
+            Build powerful, scalable websites and applications with cutting-edge
+            technologies and best practices.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">📱</div>
+          <h3>Mobile Apps</h3>
+          <p>
+            Develop intuitive mobile experiences that engage users and drive
+            business growth across all platforms.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">📊</div>
+          <h3>Digital Marketing</h3>
+          <p>
+            Amplify your reach with data-driven marketing strategies that
+            convert and deliver measurable results.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🎯</div>
+          <h3>Strategy & Consulting</h3>
+          <p>
+            Navigate the digital landscape with expert guidance and actionable
+            insights tailored to your goals.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🚀</div>
+          <h3>Product Launch</h3>
+          <p>
+            Take your product from concept to market with our comprehensive
+            launch and growth strategies.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+      <h2 class="section-title fade-in">Trusted By Industry Leaders</h2>
+      <p class="section-subtitle fade-in">
+        We're proud to partner with innovative companies worldwide
+      </p>
+
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Logos will be duplicated by JS for seamless loop -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+      <h2 class="section-title fade-in">Latest Insights</h2>
+      <p class="section-subtitle fade-in">
+        Stay updated with industry trends and expert perspectives
+      </p>
+
+      <div class="blog-grid">
+        <div class="blog-card fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+            alt="Blog"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span>📅 Jan 5, 2026</span>
+              <span>🏷️ Design</span>
+            </div>
+            <h3>The Future of Web Design in 2026</h3>
+            <p>
+              Explore emerging trends shaping the digital landscape and how to
+              stay ahead of the curve.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop"
+            alt="Blog"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span>📅 Jan 2, 2026</span>
+              <span>🏷️ Development</span>
+            </div>
+            <h3>Building Scalable Web Applications</h3>
+            <p>
+              Best practices and architecture patterns for creating robust,
+              scalable digital products.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+            alt="Blog"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span>📅 Dec 28, 2025</span>
+              <span>🏷️ Marketing</span>
+            </div>
+            <h3>Data-Driven Marketing Strategies</h3>
+            <p>
+              Leverage analytics and insights to create campaigns that resonate
+              and convert.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+      <h2 class="fade-in">Ready to Start Your Project?</h2>
+      <p class="fade-in">Let's create something extraordinary together</p>
+      <a href="#" class="btn btn-primary fade-in">Schedule a Consultation</a>
+    </section>
+
+    <script>
+      // Sticky Navbar
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("sticky");
+        } else {
+          navbar.classList.remove("sticky");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Animated Counters
+      const counters = document.querySelectorAll(".stat-number");
+      let animated = false;
+
+      const animateCounters = () => {
+        counters.forEach((counter) => {
+          const target = parseInt(counter.dataset.target);
+          const duration = 2000;
+          const increment = target / (duration / 16);
+          let current = 0;
+
+          const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+              counter.textContent = Math.floor(current);
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent =
+                target + (counter.textContent.includes("%") ? "" : "+");
+            }
+          };
+
+          updateCounter();
+        });
+      };
+
+      // Client Logos Carousel
+      const logos = [
+        "TECHCORP",
+        "INNOVATE",
+        "DIGITEX",
+        "QUANTUM",
+        "NEXAFLOW",
+        "ELEVATE",
+        "HORIZON",
+        "CATALYST",
+      ];
+
+      const track = document.getElementById("carouselTrack");
+
+      // Duplicate logos for seamless loop
+      const allLogos = [...logos, ...logos];
+      track.innerHTML = allLogos
+        .map((logo) => `<div class="client-logo">${logo}</div>`)
+        .join("");
+
+      // Intersection Observer for Fade-in
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+
+            // Trigger counter animation when stats section is visible
+            if (entry.target.classList.contains("stats") && !animated) {
+              animated = true;
+              setTimeout(animateCounters, 200);
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Observe all fade-in elements and stats section
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+      observer.observe(document.querySelector(".stats"));
+
+      // Smooth Scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Update active class when clicking nav links
+      document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", function () {
+          document
+            .querySelectorAll("nav a")
+            .forEach((a) => a.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Scroll-spy: highlight nav link for section in view
+      const sections = document.querySelectorAll("section[id]");
+
+      function setActiveNav() {
+        const scrollPos = window.scrollY + 120; // offset to account for navbar height
+        let currentId = "";
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.id;
+          }
+        });
+
+        document.querySelectorAll("nav a").forEach((link) => {
+          link.classList.remove("active");
+          const href = link.getAttribute("href");
+          if (href === `#${currentId}`) link.classList.add("active");
+        });
+      }
+
+      window.addEventListener("scroll", setActiveNav);
+      window.addEventListener("load", setActiveNav);
+    </script>
+  </body>
+</html>

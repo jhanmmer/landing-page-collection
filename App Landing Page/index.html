@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow - Organize Your Work & Life</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary-color: #8b5cf6;
+        --accent-color: #06b6d4;
+        --text-color: #1e293b;
+        --text-light: #64748b;
+        --light-bg: #f8fafc;
+        --white: #ffffff;
+        --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --transition: all 0.3s ease;
+        --border-radius: 16px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary-color);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        font-size: 28px;
+      }
+
+      .logo span {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Active nav link */
+      .nav-links a.active {
+        color: var(--primary-dark);
+        font-weight: 700;
+      }
+
+      .nav-links a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 6px;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-color);
+      }
+
+      /* Sticky Download CTA */
+      .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        padding: 15px 0;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+
+      .sticky-cta.visible {
+        transform: translateY(0);
+      }
+
+      .sticky-cta .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .sticky-cta h3 {
+        color: var(--white);
+        font-size: 18px;
+      }
+
+      .download-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 160px 0 100px;
+        background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+        overflow: hidden;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: 52px;
+        margin-bottom: 20px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        color: var(--text-light);
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .btn-store {
+        background-color: var(--text-color);
+        color: var(--white);
+        padding: 12px 20px;
+        border-radius: 10px;
+        min-width: 160px;
+      }
+
+      .btn-store:hover {
+        background-color: #334155;
+        transform: translateY(-3px);
+      }
+
+      .store-icon {
+        font-size: 24px;
+      }
+
+      .store-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.2;
+      }
+
+      .store-text span:first-child {
+        font-size: 12px;
+      }
+
+      .store-text span:last-child {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      /* Phone Mockup */
+      .phone-mockup {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .phone-frame {
+        position: relative;
+        width: 300px;
+        height: 600px;
+        background: #1e293b;
+        border-radius: 40px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        border: 10px solid #0f172a;
+      }
+
+      .phone-notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 25px;
+        background: #0f172a;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        z-index: 10;
+      }
+
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .app-slider {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .app-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-slide.active {
+        opacity: 1;
+      }
+
+      .app-header {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        padding: 40px 20px 20px;
+        color: white;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+
+      .app-content {
+        padding: 20px;
+        flex-grow: 1;
+        background-color: #f8fafc;
+      }
+
+      .task-item {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .task-item.completed {
+        opacity: 0.7;
+      }
+
+      .task-checkbox {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .task-checkbox.checked {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .phone-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .phone-control {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #cbd5e1;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .phone-control.active {
+        background-color: var(--primary-color);
+        transform: scale(1.2);
+      }
+
+      /* Features Section */
+      .section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .feature-card {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .feature-card.animated {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        color: var(--white);
+        font-size: 28px;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 15px;
+        font-size: 22px;
+      }
+
+      .feature-card p {
+        color: var(--text-light);
+      }
+
+      /* Reviews Section */
+      .reviews {
+        background-color: var(--light-bg);
+      }
+
+      .reviews-container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .ratings-summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+      }
+
+      .average-rating {
+        text-align: center;
+      }
+
+      .rating-stars {
+        color: #fbbf24;
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .rating-number {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .rating-count {
+        color: var(--text-light);
+      }
+
+      .rating-bars {
+        flex-grow: 1;
+      }
+
+      .rating-bar {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .rating-bar span {
+        width: 40px;
+        font-size: 14px;
+      }
+
+      .bar {
+        flex-grow: 1;
+        height: 8px;
+        background-color: #e2e8f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 0 15px;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background-color: #fbbf24;
+      }
+
+      .review-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .review-card {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+      }
+
+      .review-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .reviewer-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .reviewer-info h4 {
+        margin-bottom: 5px;
+      }
+
+      .reviewer-info p {
+        color: var(--text-light);
+        font-size: 14px;
+      }
+
+      .review-stars {
+        color: #fbbf24;
+        margin-bottom: 15px;
+      }
+
+      .review-text {
+        color: var(--text-color);
+        font-style: italic;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #0f172a;
+        color: var(--white);
+        padding: 70px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+        color: #e2e8f0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #334155;
+        color: #94a3b8;
+        font-size: 14px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .hero-text {
+          text-align: center;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .hero-text h1 {
+          font-size: 38px;
+        }
+
+        .section {
+          padding: 70px 0;
+        }
+
+        .section-title h2 {
+          font-size: 32px;
+        }
+
+        .ratings-summary {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .sticky-cta .container {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .phone-frame {
+          width: 280px;
+          height: 560px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-text h1 {
+          font-size: 32px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .phone-frame {
+          width: 250px;
+          height: 500px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TODO: Replace placeholder brand (icon/text) with your real logo before publishing -->
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">
+            <i class="fas fa-gem" aria-hidden="true"></i>
+            <span>jhanmmer</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#download">Download</a>
+            <a href="#support">Support</a>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Sticky Download CTA -->
+    <div class="sticky-cta" id="stickyCta">
+      <div class="container">
+        <h3>Download TaskFlow now and organize your life!</h3>
+        <div class="download-buttons">
+          <button class="btn btn-store">
+            <i class="fab fa-apple store-icon"></i>
+            <div class="store-text">
+              <span>Download on the</span>
+              <span>App Store</span>
+            </div>
+          </button>
+          <button class="btn btn-store">
+            <i class="fab fa-google-play store-icon"></i>
+            <div class="store-text">
+              <span>Get it on</span>
+              <span>Google Play</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Organize Your Work & Life with TaskFlow</h1>
+            <p>
+              TaskFlow is the all-in-one productivity app that helps you manage
+              tasks, set reminders, and achieve your goals. Join over 2 million
+              users who have transformed their productivity.
+            </p>
+
+            <div class="hero-buttons">
+              <button class="btn btn-primary" id="downloadBtn">
+                <i class="fas fa-download"></i>
+                Download Now
+              </button>
+              <button class="btn btn-outline" id="watchDemoBtn">
+                <i class="fas fa-play-circle"></i>
+                Watch Demo
+              </button>
+            </div>
+
+            <div class="hero-buttons" style="margin-top: 20px">
+              <button class="btn btn-store">
+                <i class="fab fa-apple store-icon"></i>
+                <div class="store-text">
+                  <span>Download on the</span>
+                  <span>App Store</span>
+                </div>
+              </button>
+              <button class="btn btn-store">
+                <i class="fab fa-google-play store-icon"></i>
+                <div class="store-text">
+                  <span>Get it on</span>
+                  <span>Google Play</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="phone-mockup">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-slider" id="appSlider">
+                  <!-- Slide 1: Task List -->
+                  <div class="app-slide active" id="slide1">
+                    <div class="app-header">
+                      <h3 style="color: white; margin-bottom: 5px">My Tasks</h3>
+                      <p
+                        style="color: rgba(255, 255, 255, 0.8); font-size: 14px"
+                      >
+                        Today, May 15
+                      </p>
+                    </div>
+                    <div class="app-content">
+                      <div class="task-item">
+                        <div class="task-checkbox checked">
+                          <i class="fas fa-check" style="font-size: 10px"></i>
+                        </div>
+                        <div>
+                          <div style="font-weight: 600">Morning workout</div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            7:00 AM • Completed
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-item">
+                        <div class="task-checkbox checked">
+                          <i class="fas fa-check" style="font-size: 10px"></i>
+                        </div>
+                        <div>
+                          <div style="font-weight: 600">
+                            Team standup meeting
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            9:30 AM • Completed
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div>
+                          <div style="font-weight: 600">
+                            Finish project report
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            Due 3:00 PM • In progress
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div>
+                          <div style="font-weight: 600">Grocery shopping</div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            6:00 PM
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div>
+                          <div style="font-weight: 600">
+                            Call with design team
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            4:30 PM
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2: Calendar View -->
+                  <div class="app-slide" id="slide2">
+                    <div class="app-header">
+                      <h3 style="color: white; margin-bottom: 5px">Calendar</h3>
+                      <p
+                        style="color: rgba(255, 255, 255, 0.8); font-size: 14px"
+                      >
+                        May 2023
+                      </p>
+                    </div>
+                    <div class="app-content">
+                      <div
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(7, 1fr);
+                          gap: 5px;
+                          margin-bottom: 20px;
+                        "
+                      >
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          M
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          T
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          W
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          T
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          F
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          S
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            font-size: 12px;
+                            padding: 5px;
+                            color: var(--text-light);
+                          "
+                        >
+                          S
+                        </div>
+
+                        <!-- Calendar days -->
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                            color: #cbd5e1;
+                          "
+                        >
+                          28
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                            color: #cbd5e1;
+                          "
+                        >
+                          29
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                            color: #cbd5e1;
+                          "
+                        >
+                          30
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          1
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          2
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          3
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          4
+                        </div>
+
+                        <!-- More days... -->
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          5
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          6
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          7
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          8
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          9
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          10
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          11
+                        </div>
+
+                        <!-- Highlighted day -->
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                            background-color: var(--primary-color);
+                            color: white;
+                            border-radius: 50%;
+                          "
+                        >
+                          12
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          13
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          14
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            background-color: rgba(99, 102, 241, 0.1);
+                            border-radius: 8px;
+                          "
+                        >
+                          15
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          16
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          17
+                        </div>
+                        <div
+                          style="
+                            text-align: center;
+                            padding: 8px;
+                            font-size: 14px;
+                          "
+                        >
+                          18
+                        </div>
+                      </div>
+
+                      <div style="font-weight: 600; margin-bottom: 10px">
+                        Today's Events
+                      </div>
+                      <div class="task-item">
+                        <div
+                          style="
+                            width: 10px;
+                            height: 10px;
+                            background-color: var(--accent-color);
+                            border-radius: 50%;
+                            margin-right: 10px;
+                          "
+                        ></div>
+                        <div>
+                          <div style="font-weight: 600">
+                            Team standup meeting
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            9:30 AM • 30 mins
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-item">
+                        <div
+                          style="
+                            width: 10px;
+                            height: 10px;
+                            background-color: #8b5cf6;
+                            border-radius: 50%;
+                            margin-right: 10px;
+                          "
+                        ></div>
+                        <div>
+                          <div style="font-weight: 600">
+                            Call with design team
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            4:30 PM • 1 hour
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 3: Statistics -->
+                  <div class="app-slide" id="slide3">
+                    <div class="app-header">
+                      <h3 style="color: white; margin-bottom: 5px">
+                        Statistics
+                      </h3>
+                      <p
+                        style="color: rgba(255, 255, 255, 0.8); font-size: 14px"
+                      >
+                        Weekly productivity
+                      </p>
+                    </div>
+                    <div class="app-content">
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          margin-bottom: 30px;
+                        "
+                      >
+                        <div style="text-align: center">
+                          <div
+                            style="
+                              font-size: 28px;
+                              font-weight: 700;
+                              color: var(--primary-color);
+                            "
+                          >
+                            87%
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            Completion Rate
+                          </div>
+                        </div>
+                        <div style="text-align: center">
+                          <div
+                            style="
+                              font-size: 28px;
+                              font-weight: 700;
+                              color: var(--secondary-color);
+                            "
+                          >
+                            42
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            Tasks Done
+                          </div>
+                        </div>
+                        <div style="text-align: center">
+                          <div
+                            style="
+                              font-size: 28px;
+                              font-weight: 700;
+                              color: var(--accent-color);
+                            "
+                          >
+                            18h
+                          </div>
+                          <div
+                            style="font-size: 12px; color: var(--text-light)"
+                          >
+                            Focus Time
+                          </div>
+                        </div>
+                      </div>
+
+                      <div style="font-weight: 600; margin-bottom: 15px">
+                        Weekly Progress
+                      </div>
+                      <div
+                        style="
+                          height: 150px;
+                          display: flex;
+                          align-items: flex-end;
+                          gap: 10px;
+                        "
+                      >
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 40%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Mon
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 60%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Tue
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 80%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Wed
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 95%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Thu
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 70%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Fri
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 30%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Sat
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            flex: 1;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                          "
+                        >
+                          <div
+                            style="
+                              width: 100%;
+                              background: linear-gradient(
+                                to top,
+                                var(--primary-color),
+                                var(--secondary-color)
+                              );
+                              height: 20%;
+                              border-radius: 5px 5px 0 0;
+                            "
+                          ></div>
+                          <div style="font-size: 10px; margin-top: 5px">
+                            Sun
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-controls">
+              <div class="phone-control active" data-slide="0"></div>
+              <div class="phone-control" data-slide="1"></div>
+              <div class="phone-control" data-slide="2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Powerful Features to Boost Your Productivity</h2>
+          <p>
+            TaskFlow comes packed with features designed to help you organize,
+            prioritize, and accomplish more every day.
+          </p>
+        </div>
+
+        <div class="features-grid" id="featuresGrid">
+          <div class="feature-card" id="feature1">
+            <div class="feature-icon">
+              <i class="fas fa-list-check"></i>
+            </div>
+            <h3>Smart Task Management</h3>
+            <p>
+              Create, organize, and prioritize tasks with ease. Set due dates,
+              add subtasks, and categorize with labels and projects.
+            </p>
+          </div>
+
+          <div class="feature-card" id="feature2">
+            <div class="feature-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <h3>Intelligent Reminders</h3>
+            <p>
+              Never miss a deadline with smart reminders that alert you via push
+              notifications, email, or SMS.
+            </p>
+          </div>
+
+          <div class="feature-card" id="feature3">
+            <div class="feature-icon">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <h3>Productivity Analytics</h3>
+            <p>
+              Track your progress with detailed insights and reports. See how
+              you spend your time and identify areas for improvement.
+            </p>
+          </div>
+
+          <div class="feature-card" id="feature4">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Team Collaboration</h3>
+            <p>
+              Share projects, assign tasks, and collaborate in real-time with
+              your team members. Perfect for work and family projects.
+            </p>
+          </div>
+
+          <div class="feature-card" id="feature5">
+            <div class="feature-icon">
+              <i class="fas fa-calendar-days"></i>
+            </div>
+            <h3>Calendar Integration</h3>
+            <p>
+              Sync with Google Calendar, Apple Calendar, and Outlook to see all
+              your events and tasks in one unified view.
+            </p>
+          </div>
+
+          <div class="feature-card" id="feature6">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-screen"></i>
+            </div>
+            <h3>Cross-Platform Sync</h3>
+            <p>
+              Access your tasks anywhere with seamless sync across iPhone,
+              Android, iPad, and web. Your data is always up to date.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-title">
+          <h2>Loved by Users Worldwide</h2>
+          <p>See what our users are saying about TaskFlow</p>
+        </div>
+
+        <div class="reviews-container">
+          <div class="ratings-summary">
+            <div class="average-rating">
+              <div class="rating-number">4.8</div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <div class="rating-count">Based on 24,587 reviews</div>
+            </div>
+
+            <div class="rating-bars">
+              <div class="rating-bar">
+                <span>5 stars</span>
+                <div class="bar">
+                  <div class="bar-fill" style="width: 78%"></div>
+                </div>
+                <span>78%</span>
+              </div>
+              <div class="rating-bar">
+                <span>4 stars</span>
+                <div class="bar">
+                  <div class="bar-fill" style="width: 15%"></div>
+                </div>
+                <span>15%</span>
+              </div>
+              <div class="rating-bar">
+                <span>3 stars</span>
+                <div class="bar">
+                  <div class="bar-fill" style="width: 4%"></div>
+                </div>
+                <span>4%</span>
+              </div>
+              <div class="rating-bar">
+                <span>2 stars</span>
+                <div class="bar">
+                  <div class="bar-fill" style="width: 2%"></div>
+                </div>
+                <span>2%</span>
+              </div>
+              <div class="rating-bar">
+                <span>1 star</span>
+                <div class="bar">
+                  <div class="bar-fill" style="width: 1%"></div>
+                </div>
+                <span>1%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-cards">
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="Alex Morgan"
+                  class="reviewer-avatar"
+                />
+                <div class="reviewer-info">
+                  <h4>Alex Morgan</h4>
+                  <p>Product Manager</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="review-text">
+                "TaskFlow has completely changed how I organize my work and
+                personal life. The interface is intuitive, and the
+                cross-platform sync is flawless. Highly recommended!"
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="David Chen"
+                  class="reviewer-avatar"
+                />
+                <div class="reviewer-info">
+                  <h4>David Chen</h4>
+                  <p>Freelance Designer</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="review-text">
+                "As a freelancer, I need to keep track of multiple projects and
+                deadlines. TaskFlow makes it easy with its smart categorization
+                and reminder system. The mobile app is particularly
+                well-designed."
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/women/68.jpg"
+                  alt="Sophia Williams"
+                  class="reviewer-avatar"
+                />
+                <div class="reviewer-info">
+                  <h4>Sophia Williams</h4>
+                  <p>Student</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p class="review-text">
+                "This app helps me stay on top of my assignments and study
+                schedule. The calendar integration is a lifesaver, and I love
+                the productivity statistics that show my progress over time."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-title">
+          <h2>Download TaskFlow Today</h2>
+          <p>
+            Available on iOS and Android. Start your free trial or download now!
+          </p>
+        </div>
+
+        <div style="text-align: center; max-width: 600px; margin: 0 auto">
+          <div class="hero-buttons" style="justify-content: center">
+            <button class="btn btn-store" style="min-width: 200px">
+              <i class="fab fa-apple store-icon"></i>
+              <div class="store-text">
+                <span>Download on the</span>
+                <span>App Store</span>
+              </div>
+            </button>
+            <button class="btn btn-store" style="min-width: 200px">
+              <i class="fab fa-google-play store-icon"></i>
+              <div class="store-text">
+                <span>Get it on</span>
+                <span>Google Play</span>
+              </div>
+            </button>
+          </div>
+
+          <p style="margin-top: 30px; color: var(--text-light)">
+            Free 30-day trial • No credit card required • Cancel anytime
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>TaskFlow</h3>
+            <p style="color: #94a3b8; margin-top: 15px">
+              The all-in-one productivity app that helps you organize work and
+              life, achieve goals, and build better habits.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#download">Download</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2023 TaskFlow. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // DOM Elements
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.querySelector(".nav-links");
+      const stickyCta = document.getElementById("stickyCta");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const watchDemoBtn = document.getElementById("watchDemoBtn");
+      const appSlider = document.getElementById("appSlider");
+      const slides = document.querySelectorAll(".app-slide");
+      const phoneControls = document.querySelectorAll(".phone-control");
+      const featureCards = document.querySelectorAll(".feature-card");
+      const storeButtons = document.querySelectorAll(".btn-store");
+
+      // Mobile Menu Toggle
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.style.display =
+          navLinks.style.display === "flex" ? "none" : "flex";
+      });
+
+      // Sticky CTA Visibility
+      window.addEventListener("scroll", () => {
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+
+        // Show sticky CTA when scrolled past 50% of the page
+        if (scrollPosition > documentHeight * 0.5) {
+          stickyCta.classList.add("visible");
+        } else {
+          stickyCta.classList.remove("visible");
+        }
+      });
+
+      // App Screenshot Slider
+      let currentSlideIndex = 0;
+
+      function showSlide(index) {
+        // Hide all slides
+        slides.forEach((slide) => {
+          slide.classList.remove("active");
+        });
+
+        // Remove active class from all controls
+        phoneControls.forEach((control) => {
+          control.classList.remove("active");
+        });
+
+        // Show the selected slide
+        slides[index].classList.add("active");
+        phoneControls[index].classList.add("active");
+
+        currentSlideIndex = index;
+      }
+
+      // Add click events to phone controls
+      phoneControls.forEach((control, index) => {
+        control.addEventListener("click", () => {
+          showSlide(index);
+        });
+      });
+
+      // Auto-advance slides every 4 seconds
+      setInterval(() => {
+        let nextIndex = (currentSlideIndex + 1) % slides.length;
+        showSlide(nextIndex);
+      }, 4000);
+
+      // Scroll-triggered Animations for Features
+      function checkScroll() {
+        const triggerPoint = window.innerHeight * 0.8;
+
+        featureCards.forEach((card) => {
+          const cardTop = card.getBoundingClientRect().top;
+
+          if (cardTop < triggerPoint) {
+            card.classList.add("animated");
+          }
+        });
+      }
+
+      // Initial check on page load
+      window.addEventListener("load", checkScroll);
+
+      // Check on scroll
+      window.addEventListener("scroll", checkScroll);
+
+      // Download Button Actions
+      downloadBtn.addEventListener("click", () => {
+        alert("Redirecting to app store selection...");
+        // In a real app, you would redirect to app stores
+      });
+
+      watchDemoBtn.addEventListener("click", () => {
+        alert("Opening demo video...");
+        // In a real app, you would open a video modal
+      });
+
+      // Store Button Actions
+      storeButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          const store = index === 0 ? "App Store" : "Google Play";
+          alert(`Redirecting to ${store} to download TaskFlow...`);
+          // In a real app, you would redirect to the appropriate store
+        });
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+
+            // Close mobile menu if open
+            if (window.innerWidth <= 768) {
+              navLinks.style.display = "none";
+            }
+            // Update active class immediately for clicked link
+            document
+              .querySelectorAll(".nav-links a")
+              .forEach((a) => a.classList.remove("active"));
+            if (this.closest(".nav-links")) this.classList.add("active");
+          }
+        });
+      });
+
+      // Scroll-spy: highlight nav link for the section in view
+      const sections = document.querySelectorAll("section[id]");
+
+      function setActiveNav() {
+        const scrollPos = window.scrollY + 100; // offset for header
+        let currentId = "";
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.id;
+          }
+        });
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.classList.remove("active");
+          const href = link.getAttribute("href");
+          if (href === `#${currentId}`) link.classList.add("active");
+        });
+      }
+
+      window.addEventListener("scroll", setActiveNav);
+      window.addEventListener("load", setActiveNav);
+
+      // Initialize
+      showSlide(0);
+      checkScroll();
+    </script>
+  </body>
+</html>

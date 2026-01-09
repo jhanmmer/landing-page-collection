@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechForward 2023 - The Future of Technology Conference</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary-color: #7c3aed;
+        --accent-color: #06b6d4;
+        --text-color: #1e293b;
+        --text-light: #64748b;
+        --light-bg: #f8fafc;
+        --white: #ffffff;
+        --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --transition: all 0.3s ease;
+        --border-radius: 12px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary-color);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        font-size: 32px;
+      }
+
+      .logo span {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 600;
+        font-size: 16px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Active nav link */
+      .nav-links a.active {
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+
+      .nav-links a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 6px;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-color);
+      }
+
+      /* Mobile Nav Overlay */
+      .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1500;
+        display: none;
+        align-items: flex-start;
+        justify-content: flex-end;
+        transition: var(--transition);
+      }
+      .mobile-nav-overlay.active {
+        display: flex;
+      }
+      .mobile-nav {
+        background: var(--white);
+        width: 80vw;
+        max-width: 350px;
+        height: 100vh;
+        box-shadow: var(--shadow);
+        padding: 40px 30px 30px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        animation: slideInNav 0.3s ease;
+      }
+      @keyframes slideInNav {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .mobile-nav-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+      .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+      .mobile-nav-links a {
+        font-size: 20px;
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .mobile-nav-links a:hover {
+        color: var(--primary-color);
+      }
+      .mobile-nav-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .mobile-nav-buttons .btn {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 160px 0 100px;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 56px;
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .hero-date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .hero-date i {
+        color: var(--accent-color);
+      }
+
+      /* Countdown Timer */
+      .countdown {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .countdown h3 {
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      .countdown-timer {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .countdown-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 20px 15px;
+        min-width: 100px;
+      }
+
+      .countdown-value {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: var(--accent-color);
+      }
+
+      .countdown-label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.8;
+      }
+
+      /* Event Info */
+      .event-info {
+        padding: 100px 0;
+        background-color: var(--light-bg);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .info-card {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .info-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .info-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--white);
+        font-size: 28px;
+      }
+
+      .info-card h3 {
+        margin-bottom: 15px;
+        font-size: 22px;
+      }
+
+      .info-card p {
+        color: var(--text-light);
+      }
+
+      /* Speakers Section */
+      .section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .speakers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .speaker-card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .speaker-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .speaker-image {
+        height: 280px;
+        overflow: hidden;
+      }
+
+      .speaker-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .speaker-card:hover .speaker-image img {
+        transform: scale(1.05);
+      }
+
+      .speaker-info {
+        padding: 25px;
+      }
+
+      .speaker-name {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .speaker-title {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .speaker-company {
+        color: var(--text-light);
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .speaker-bio {
+        color: var(--text-color);
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      .speaker-social {
+        display: flex;
+        gap: 15px;
+      }
+
+      .speaker-social a {
+        color: var(--text-light);
+        font-size: 18px;
+        transition: var(--transition);
+      }
+
+      .speaker-social a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Schedule Section */
+      .schedule {
+        background-color: var(--light-bg);
+      }
+
+      .schedule-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 12px 24px;
+        background-color: var(--white);
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .tab-btn.active {
+        background-color: var(--primary-color);
+        color: var(--white);
+        border-color: var(--primary-color);
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .schedule-table {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .schedule-row {
+        display: grid;
+        grid-template-columns: 120px 1fr 200px;
+        padding: 20px 30px;
+        border-bottom: 1px solid #f1f5f9;
+        align-items: center;
+      }
+
+      .schedule-row:last-child {
+        border-bottom: none;
+      }
+
+      .schedule-row.header {
+        background-color: var(--primary-color);
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      .schedule-time {
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .schedule-session {
+        font-weight: 600;
+      }
+
+      .schedule-speaker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .schedule-speaker img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 100px 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: var(--white);
+        text-align: center;
+      }
+
+      .cta-content {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-content h2 {
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      .cta-content p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .btn-white {
+        background-color: var(--white);
+        color: var(--primary-color);
+        font-weight: 700;
+        padding: 16px 40px;
+        font-size: 18px;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #0f172a;
+        color: var(--white);
+        padding: 70px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+        color: #e2e8f0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #334155;
+        color: #94a3b8;
+        font-size: 14px;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        width: 90%;
+        max-width: 600px;
+        padding: 40px;
+        position: relative;
+        transform: translateY(30px);
+        transition: transform 0.4s ease;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-overlay.active .modal {
+        transform: translateY(0);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-light);
+      }
+
+      .modal h2 {
+        margin-bottom: 10px;
+        color: var(--primary-color);
+      }
+
+      .modal-subtitle {
+        color: var(--text-light);
+        margin-bottom: 25px;
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group label {
+        font-weight: 600;
+      }
+
+      .form-group.required label::after {
+        content: " *";
+        color: #ef4444;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 14px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 16px;
+        font-family: "Open Sans", sans-serif;
+        transition: var(--transition);
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-group input.error,
+      .form-group select.error,
+      .form-group textarea.error {
+        border-color: #ef4444;
+      }
+
+      .error-message {
+        color: #ef4444;
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .ticket-options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .ticket-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .ticket-option:hover {
+        border-color: var(--primary-color);
+      }
+
+      .ticket-option.selected {
+        border-color: var(--primary-color);
+        background-color: rgba(37, 99, 235, 0.05);
+      }
+
+      .ticket-info h4 {
+        margin-bottom: 5px;
+      }
+
+      .ticket-price {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .ticket-option input[type="radio"] {
+        display: none;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero h1 {
+          font-size: 46px;
+        }
+
+        .schedule-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .schedule-row.header {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-buttons {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .hero {
+          padding: 140px 0 80px;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .countdown-timer {
+          flex-wrap: wrap;
+        }
+
+        .countdown-item {
+          min-width: 80px;
+        }
+
+        .section {
+          padding: 70px 0;
+        }
+
+        .section-title h2 {
+          font-size: 32px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .schedule-speaker {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .hero p {
+          font-size: 18px;
+        }
+
+        .countdown-item {
+          min-width: 70px;
+          padding: 15px 10px;
+        }
+
+        .countdown-value {
+          font-size: 32px;
+        }
+
+        .speakers-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-content h2 {
+          font-size: 32px;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <!-- TODO: Replace placeholder brand (icon/text) with your real logo before publishing -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">
+            <i class="fas fa-gem" aria-hidden="true"></i>
+            <span>jhanmmer</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#speakers">Speakers</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#venue">Venue</a>
+            <a href="#sponsors">Sponsors</a>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-outline" id="loginBtn">Login</button>
+            <button class="btn btn-primary" id="registerBtn">
+              Register Now
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+      <!-- Mobile Nav Overlay -->
+      <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <nav class="mobile-nav">
+          <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="mobile-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#speakers">Speakers</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#venue">Venue</a>
+            <a href="#sponsors">Sponsors</a>
+          </div>
+          <div class="mobile-nav-buttons">
+            <button class="btn btn-outline" id="mobileLoginBtn">Login</button>
+            <button class="btn btn-primary" id="mobileRegisterBtn">
+              Register Now
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>TechForward 2023</h1>
+          <p>
+            The premier technology conference exploring the future of AI,
+            blockchain, quantum computing, and beyond.
+          </p>
+
+          <div class="hero-date">
+            <i class="far fa-calendar-alt"></i>
+            <span>November 15-17, 2023</span>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>San Francisco Convention Center</span>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div class="countdown">
+            <h3>Event Starts In:</h3>
+            <div class="countdown-timer" id="countdownTimer">
+              <div class="countdown-item">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">Days</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+              </div>
+              <div class="countdown-item">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="heroRegisterBtn">
+            <i class="fas fa-ticket-alt"></i>
+            Register Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Info -->
+    <section class="event-info" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Attend TechForward 2023?</h2>
+          <p>
+            Join 5,000+ technology leaders, innovators, and enthusiasts for
+            three days of inspiration, learning, and networking.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3>Expert Speakers</h3>
+            <p>
+              Learn from 100+ industry leaders and technology pioneers sharing
+              cutting-edge insights.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3>Networking</h3>
+            <p>
+              Connect with peers, potential partners, and industry leaders
+              during dedicated networking sessions.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3>Innovation Showcase</h3>
+            <p>
+              Discover groundbreaking technologies from 200+ exhibitors and
+              startups in our expo hall.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h3>Hands-On Workshops</h3>
+            <p>
+              Participate in interactive workshops to gain practical skills and
+              hands-on experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section class="section" id="speakers">
+      <div class="container">
+        <div class="section-title">
+          <h2>Featured Speakers</h2>
+          <p>
+            Learn from technology pioneers, industry leaders, and innovative
+            thinkers.
+          </p>
+        </div>
+
+        <div class="speakers-grid">
+          <div class="speaker-card">
+            <div class="speaker-image">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                alt="Dr. Sarah Johnson"
+              />
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Dr. Sarah Johnson</h3>
+              <p class="speaker-title">AI Research Director</p>
+              <p class="speaker-company">Google Brain</p>
+              <p class="speaker-bio">
+                Leading researcher in ethical AI and machine learning
+                applications.
+              </p>
+              <div class="speaker-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-card">
+            <div class="speaker-image">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                alt="Michael Chen"
+              />
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Michael Chen</h3>
+              <p class="speaker-title">CTO & Co-founder</p>
+              <p class="speaker-company">BlockChain Innovations</p>
+              <p class="speaker-bio">
+                Blockchain expert and author of "Decentralized Future: The Next
+                Web Revolution".
+              </p>
+              <div class="speaker-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-card">
+            <div class="speaker-image">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80"
+                alt="Priya Sharma"
+              />
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Priya Sharma</h3>
+              <p class="speaker-title">Quantum Computing Lead</p>
+              <p class="speaker-company">IBM Research</p>
+              <p class="speaker-bio">
+                Pioneering quantum algorithms and their practical applications
+                in optimization problems.
+              </p>
+              <div class="speaker-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-card">
+            <div class="speaker-image">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                alt="David Rodriguez"
+              />
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">David Rodriguez</h3>
+              <p class="speaker-title">Cybersecurity Director</p>
+              <p class="speaker-company">Microsoft Security</p>
+              <p class="speaker-bio">
+                Expert in threat intelligence and securing enterprise
+                infrastructure against advanced attacks.
+              </p>
+              <div class="speaker-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section schedule" id="schedule">
+      <div class="container">
+        <div class="section-title">
+          <h2>Conference Schedule</h2>
+          <p>
+            Three days of keynotes, workshops, and networking opportunities.
+          </p>
+        </div>
+
+        <div class="schedule-tabs">
+          <button class="tab-btn active" data-day="day1">Day 1 (Nov 15)</button>
+          <button class="tab-btn" data-day="day2">Day 2 (Nov 16)</button>
+          <button class="tab-btn" data-day="day3">Day 3 (Nov 17)</button>
+        </div>
+
+        <!-- Day 1 Schedule -->
+        <div class="tab-content active" id="day1">
+          <div class="schedule-table">
+            <div class="schedule-row header">
+              <div>Time</div>
+              <div>Session</div>
+              <div>Speaker</div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">08:00 - 09:00</div>
+              <div class="schedule-session">Registration & Breakfast</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Registration"
+                />
+                <span>Conference Team</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">09:00 - 09:30</div>
+              <div class="schedule-session">
+                Opening Keynote: The Future of Technology
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                  alt="Dr. Sarah Johnson"
+                />
+                <span>Dr. Sarah Johnson</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">10:00 - 11:30</div>
+              <div class="schedule-session">
+                AI Ethics: Building Responsible Systems
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80"
+                  alt="Priya Sharma"
+                />
+                <span>Priya Sharma</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">12:00 - 13:30</div>
+              <div class="schedule-session">Networking Lunch</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Lunch"
+                />
+                <span>All Attendees</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">14:00 - 15:30</div>
+              <div class="schedule-session">
+                Blockchain Beyond Cryptocurrency
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Michael Chen"
+                />
+                <span>Michael Chen</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">16:00 - 17:30</div>
+              <div class="schedule-session">
+                Cybersecurity in the Age of Quantum Computing
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                  alt="David Rodriguez"
+                />
+                <span>David Rodriguez</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 Schedule -->
+        <div class="tab-content" id="day2">
+          <div class="schedule-table">
+            <div class="schedule-row header">
+              <div>Time</div>
+              <div>Session</div>
+              <div>Speaker</div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">09:00 - 10:30</div>
+              <div class="schedule-session">Quantum Computing Workshop</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80"
+                  alt="Priya Sharma"
+                />
+                <span>Priya Sharma</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">11:00 - 12:30</div>
+              <div class="schedule-session">
+                Future of Web3: Decentralized Applications
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Michael Chen"
+                />
+                <span>Michael Chen</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">13:30 - 15:00</div>
+              <div class="schedule-session">Machine Learning in Healthcare</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Dr. Lisa Park"
+                />
+                <span>Dr. Lisa Park</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">15:30 - 17:00</div>
+              <div class="schedule-session">Startup Pitch Competition</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="Judges"
+                />
+                <span>Industry Judges</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 Schedule -->
+        <div class="tab-content" id="day3">
+          <div class="schedule-table">
+            <div class="schedule-row header">
+              <div>Time</div>
+              <div>Session</div>
+              <div>Speaker</div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">09:00 - 10:30</div>
+              <div class="schedule-session">IoT Security Challenges</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                  alt="David Rodriguez"
+                />
+                <span>David Rodriguez</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">11:00 - 12:30</div>
+              <div class="schedule-session">
+                The Metaverse: Opportunities and Challenges
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=776&q=80"
+                  alt="Alex Rivera"
+                />
+                <span>Alex Rivera</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">14:00 - 15:30</div>
+              <div class="schedule-session">
+                Closing Keynote: Technology for Good
+              </div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                  alt="Dr. Sarah Johnson"
+                />
+                <span>Dr. Sarah Johnson</span>
+              </div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-time">16:00 - 18:00</div>
+              <div class="schedule-session">Closing Reception & Networking</div>
+              <div class="schedule-speaker">
+                <img
+                  src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80"
+                  alt="All"
+                />
+                <span>All Attendees</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="register">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Don't Miss This Transformative Experience</h2>
+          <p>
+            Join 5,000+ technology professionals for three days of inspiration,
+            learning, and networking. Limited seats available.
+          </p>
+          <button class="btn btn-white" id="ctaRegisterBtn">
+            <i class="fas fa-ticket-alt"></i>
+            Register Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>TechForward 2023</h3>
+            <p style="color: #94a3b8; margin-top: 15px">
+              The premier technology conference exploring the future of AI,
+              blockchain, quantum computing, and beyond.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#about">About</a></li>
+              <li><a href="#speakers">Speakers</a></li>
+              <li><a href="#schedule">Schedule</a></li>
+              <li><a href="#venue">Venue</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Information</h3>
+            <ul class="footer-links">
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Sponsorship</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-envelope"></i> info@techforward.com</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a>
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-map-marker-alt"></i> San Francisco, CA</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2023 TechForward Conference. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="registrationModal">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Register for TechForward 2023</h2>
+        <p class="modal-subtitle">
+          Join us for three days of innovation, learning, and networking.
+        </p>
+
+        <form class="modal-form" id="registrationForm">
+          <!-- Personal Information -->
+          <div class="form-row">
+            <div class="form-group required">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" />
+              <div class="error-message" id="firstNameError">
+                Please enter your first name
+              </div>
+            </div>
+
+            <div class="form-group required">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" />
+              <div class="error-message" id="lastNameError">
+                Please enter your last name
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" />
+            <div class="error-message" id="emailError">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" />
+            <div class="error-message" id="phoneError">
+              Please enter a valid phone number
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label for="company">Company / Organization</label>
+            <input type="text" id="company" name="company" />
+            <div class="error-message" id="companyError">
+              Please enter your company name
+            </div>
+          </div>
+
+          <div class="form-group required">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" name="jobTitle" />
+            <div class="error-message" id="jobTitleError">
+              Please enter your job title
+            </div>
+          </div>
+
+          <!-- Ticket Selection -->
+          <div class="form-group required">
+            <label>Select Ticket Type</label>
+            <div class="ticket-options">
+              <div class="ticket-option" id="ticketStandard">
+                <div class="ticket-info">
+                  <h4>Standard Pass</h4>
+                  <p>
+                    Access to all conference sessions, exhibition hall, and
+                    networking events
+                  </p>
+                </div>
+                <div class="ticket-price">$599</div>
+                <input
+                  type="radio"
+                  name="ticketType"
+                  value="standard"
+                  id="standardRadio"
+                />
+              </div>
+
+              <div class="ticket-option" id="ticketPremium">
+                <div class="ticket-info">
+                  <h4>Premium Pass</h4>
+                  <p>
+                    Standard pass benefits plus workshop access, VIP lounge, and
+                    conference materials
+                  </p>
+                </div>
+                <div class="ticket-price">$899</div>
+                <input
+                  type="radio"
+                  name="ticketType"
+                  value="premium"
+                  id="premiumRadio"
+                />
+              </div>
+
+              <div class="ticket-option" id="ticketVIP">
+                <div class="ticket-info">
+                  <h4>VIP Pass</h4>
+                  <p>
+                    Premium benefits plus exclusive dinner with speakers,
+                    priority seating, and gift bag
+                  </p>
+                </div>
+                <div class="ticket-price">$1,299</div>
+                <input
+                  type="radio"
+                  name="ticketType"
+                  value="vip"
+                  id="vipRadio"
+                />
+              </div>
+            </div>
+            <div class="error-message" id="ticketError">
+              Please select a ticket type
+            </div>
+          </div>
+
+          <!-- Additional Information -->
+          <div class="form-group">
+            <label for="dietary">Dietary Requirements</label>
+            <select id="dietary" name="dietary">
+              <option value="">None</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="gluten-free">Gluten-Free</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="specialRequests">Special Requests or Comments</label>
+            <textarea
+              id="specialRequests"
+              name="specialRequests"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                id="newsletter"
+                name="newsletter"
+                checked
+              />
+              Send me updates about TechForward and related events
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check-circle"></i>
+            Complete Registration
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // DOM Elements
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.querySelector(".nav-links");
+      const navButtons = document.querySelector(".nav-buttons");
+      const registerButtons = document.querySelectorAll(
+        "#registerBtn, #heroRegisterBtn, #ctaRegisterBtn"
+      );
+      const registrationModal = document.getElementById("registrationModal");
+      const modalClose = document.getElementById("modalClose");
+      const registrationForm = document.getElementById("registrationForm");
+      const countdownTimer = document.getElementById("countdownTimer");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+      const ticketOptions = document.querySelectorAll(".ticket-option");
+      const ticketRadios = document.querySelectorAll(
+        'input[name="ticketType"]'
+      );
+
+      // Mobile Nav Elements
+      const mobileNavOverlay = document.getElementById("mobileNavOverlay");
+      const mobileNavClose = document.getElementById("mobileNavClose");
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-links a");
+      const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+      const mobileRegisterBtn = document.getElementById("mobileRegisterBtn");
+
+      // Countdown Timer
+      function updateCountdown() {
+        // Set the event date (November 15, 2023)
+        const eventDate = new Date("November 15, 2023 09:00:00").getTime();
+        const now = new Date().getTime();
+        const timeLeft = eventDate - now;
+
+        // Calculate days, hours, minutes, seconds
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+        // Update the countdown display
+        document.getElementById("days").textContent = days
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("hours").textContent = hours
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds
+          .toString()
+          .padStart(2, "0");
+
+        // If the countdown is over
+        if (timeLeft < 0) {
+          clearInterval(countdownInterval);
+          countdownTimer.innerHTML = "<h3>Event Has Started!</h3>";
+        }
+      }
+
+      // Update countdown every second
+      const countdownInterval = setInterval(updateCountdown, 1000);
+      updateCountdown(); // Initial call
+
+      // Mobile Menu Toggle
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      mobileNavClose.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      mobileNavOverlay.addEventListener("click", (e) => {
+        if (e.target === mobileNavOverlay) {
+          mobileNavOverlay.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNavOverlay.classList.remove("active");
+          document.body.style.overflow = "auto";
+        });
+      });
+
+      // Mobile nav login/register
+      mobileLoginBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+        document.getElementById("loginBtn").click();
+      });
+      mobileRegisterBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+        document.getElementById("registerBtn").click();
+      });
+
+      // Modal Functions
+      function openModal() {
+        registrationModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        registrationModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Open modal when any register button is clicked
+      registerButtons.forEach((button) => {
+        button.addEventListener("click", openModal);
+      });
+
+      // Close modal when X button is clicked
+      modalClose.addEventListener("click", closeModal);
+
+      // Close modal when clicking outside the modal
+      registrationModal.addEventListener("click", (e) => {
+        if (e.target === registrationModal) {
+          closeModal();
+        }
+      });
+
+      // Schedule Tab Switching
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Remove active class from all tabs and contents
+          tabBtns.forEach((tab) => tab.classList.remove("active"));
+          tabContents.forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked tab
+          btn.classList.add("active");
+
+          // Show corresponding content
+          const day = btn.getAttribute("data-day");
+          document.getElementById(day).classList.add("active");
+        });
+      });
+
+      // Ticket Selection
+      ticketOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          // Remove selected class from all options
+          ticketOptions.forEach((opt) => opt.classList.remove("selected"));
+
+          // Add selected class to clicked option
+          option.classList.add("selected");
+
+          // Check the corresponding radio button
+          const radioId =
+            option.id === "ticketStandard"
+              ? "standardRadio"
+              : option.id === "ticketPremium"
+              ? "premiumRadio"
+              : "vipRadio";
+          document.getElementById(radioId).checked = true;
+        });
+      });
+
+      // Form Validation
+      registrationForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+
+        // Reset all error states
+        const errorMessages = document.querySelectorAll(".error-message");
+        const inputs = document.querySelectorAll(
+          ".form-group input, .form-group select, .form-group textarea"
+        );
+
+        errorMessages.forEach((msg) => {
+          msg.classList.remove("show");
+        });
+
+        inputs.forEach((input) => {
+          input.classList.remove("error");
+        });
+
+        // Validate required fields
+        const firstName = document.getElementById("firstName");
+        const lastName = document.getElementById("lastName");
+        const email = document.getElementById("email");
+        const phone = document.getElementById("phone");
+        const company = document.getElementById("company");
+        const jobTitle = document.getElementById("jobTitle");
+        const ticketSelected = document.querySelector(
+          'input[name="ticketType"]:checked'
+        );
+
+        if (!firstName.value.trim()) {
+          isValid = false;
+          firstName.classList.add("error");
+          document.getElementById("firstNameError").classList.add("show");
+        }
+
+        if (!lastName.value.trim()) {
+          isValid = false;
+          lastName.classList.add("error");
+          document.getElementById("lastNameError").classList.add("show");
+        }
+
+        if (!email.value.trim() || !isValidEmail(email.value)) {
+          isValid = false;
+          email.classList.add("error");
+          document.getElementById("emailError").classList.add("show");
+        }
+
+        if (!phone.value.trim() || !isValidPhone(phone.value)) {
+          isValid = false;
+          phone.classList.add("error");
+          document.getElementById("phoneError").classList.add("show");
+        }
+
+        if (!company.value.trim()) {
+          isValid = false;
+          company.classList.add("error");
+          document.getElementById("companyError").classList.add("show");
+        }
+
+        if (!jobTitle.value.trim()) {
+          isValid = false;
+          jobTitle.classList.add("error");
+          document.getElementById("jobTitleError").classList.add("show");
+        }
+
+        if (!ticketSelected) {
+          isValid = false;
+          document.getElementById("ticketError").classList.add("show");
+        }
+
+        // If form is valid, process registration
+        if (isValid) {
+          // In a real application, you would send this data to a server
+          const formData = {
+            firstName: firstName.value,
+            lastName: lastName.value,
+            email: email.value,
+            phone: phone.value,
+            company: company.value,
+            jobTitle: jobTitle.value,
+            ticketType: ticketSelected.value,
+            dietary: document.getElementById("dietary").value,
+            specialRequests: document.getElementById("specialRequests").value,
+            newsletter: document.getElementById("newsletter").checked,
+          };
+
+          console.log("Registration submitted:", formData);
+
+          // Show success message
+          alert(
+            `Thank you ${firstName.value}! Your registration for TechForward 2023 has been received. A confirmation email has been sent to ${email.value}.`
+          );
+
+          // Close modal and reset form
+          closeModal();
+          registrationForm.reset();
+
+          // Reset ticket selection UI
+          ticketOptions.forEach((option) =>
+            option.classList.remove("selected")
+          );
+        }
+      });
+
+      // Helper validation functions
+      function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function isValidPhone(phone) {
+        // Simple phone validation - at least 10 digits
+        const digits = phone.replace(/\D/g, "");
+        return digits.length >= 10;
+      }
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+
+            // Close mobile menu if open
+            if (window.innerWidth <= 768) {
+              navLinks.style.display = "none";
+              navButtons.style.display = "none";
+            }
+            // Update active class immediately for clicked link
+            document
+              .querySelectorAll(".nav-links a, .mobile-nav-links a")
+              .forEach((a) => a.classList.remove("active"));
+            if (this.closest(".nav-links") || this.closest(".mobile-nav-links"))
+              this.classList.add("active");
+          }
+        });
+      });
+
+      // Update active class when clicking nav links (desktop & mobile)
+      document
+        .querySelectorAll(".nav-links a, .mobile-nav-links a")
+        .forEach((link) => {
+          link.addEventListener("click", function () {
+            document
+              .querySelectorAll(".nav-links a, .mobile-nav-links a")
+              .forEach((a) => a.classList.remove("active"));
+            this.classList.add("active");
+          });
+        });
+
+      // Scroll-spy: highlight nav link for the section in view
+      const sections = document.querySelectorAll("section[id]");
+
+      function setActiveNav() {
+        const scrollPos = window.scrollY + 120; // offset for header
+        let currentId = "";
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.id;
+          }
+        });
+
+        document
+          .querySelectorAll(".nav-links a, .mobile-nav-links a")
+          .forEach((link) => {
+            link.classList.remove("active");
+            const href = link.getAttribute("href");
+            if (href === `#${currentId}`) link.classList.add("active");
+          });
+      }
+
+      window.addEventListener("scroll", setActiveNav);
+      window.addEventListener("load", setActiveNav);
+
+      // Login button functionality
+      document.getElementById("loginBtn").addEventListener("click", () => {
+        alert(
+          "Login functionality would be implemented here. Redirecting to login page..."
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProdFlow - Streamline Your Workflow</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #4f46e5;
+        --primary-dark: #4338ca;
+        --secondary-color: #10b981;
+        --text-color: #1f2937;
+        --text-light: #6b7280;
+        --light-bg: #f9fafb;
+        --white: #ffffff;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: var(--shadow);
+        z-index: 1000;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo i {
+        font-size: 28px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 10px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+        font-size: 16px;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-dark);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-color);
+      }
+
+      /* Mobile Nav Overlay */
+      .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1500;
+        display: none;
+        align-items: flex-start;
+        justify-content: flex-end;
+        transition: var(--transition);
+      }
+      .mobile-nav-overlay.active {
+        display: flex;
+      }
+      .mobile-nav {
+        background: var(--white);
+        width: 80vw;
+        max-width: 350px;
+        height: 100vh;
+        box-shadow: var(--shadow);
+        padding: 40px 30px 30px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        animation: slideInNav 0.3s ease;
+      }
+      @keyframes slideInNav {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .mobile-nav-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+      .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+      .mobile-nav-links a {
+        font-size: 20px;
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+      .mobile-nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Active nav link styles (desktop + mobile) */
+      .nav-links a.active,
+      .mobile-nav-links a.active {
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+
+      .nav-links a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        border-radius: 6px;
+      }
+      .mobile-nav-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 160px 0 100px;
+        background: linear-gradient(135deg, #f6f9ff 0%, #f0f4ff 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 600px;
+        margin-bottom: 60px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 18px;
+        color: var(--text-light);
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn-large {
+        padding: 14px 32px;
+        font-size: 18px;
+      }
+
+      .hero-image {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50%;
+        max-width: 600px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      /* Features Section */
+      .section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .feature-card {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba(79, 70, 229, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--primary-color);
+        font-size: 28px;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 15px;
+        font-size: 22px;
+      }
+
+      /* Testimonials Carousel */
+      .testimonials {
+        background-color: var(--light-bg);
+      }
+
+      .carousel-container {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+
+      .testimonial-card {
+        min-width: 100%;
+        padding: 40px;
+        background-color: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .testimonial-content {
+        font-size: 18px;
+        font-style: italic;
+        margin-bottom: 25px;
+        color: var(--text-color);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .author-info h4 {
+        margin-bottom: 5px;
+      }
+
+      .author-info p {
+        color: var(--text-light);
+        font-size: 14px;
+      }
+
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: var(--white);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: var(--primary-color);
+        transition: var(--transition);
+        z-index: 10;
+      }
+
+      .carousel-btn:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .carousel-btn.prev {
+        left: -25px;
+      }
+
+      .carousel-btn.next {
+        right: -25px;
+      }
+
+      .carousel-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #cbd5e1;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .indicator.active {
+        background-color: var(--primary-color);
+      }
+
+      /* Pricing Section */
+      .pricing-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .pricing-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        padding: 40px 30px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .pricing-card.popular {
+        border: 2px solid var(--primary-color);
+      }
+
+      .popular-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 8px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        border-bottom-left-radius: 12px;
+      }
+
+      .plan-name {
+        font-size: 24px;
+        margin-bottom: 15px;
+      }
+
+      .plan-price {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--primary-color);
+      }
+
+      .plan-period {
+        color: var(--text-light);
+        margin-bottom: 30px;
+      }
+
+      .plan-features {
+        list-style: none;
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      .plan-features li {
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f1f1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .plan-features li i {
+        color: var(--secondary-color);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1f2937;
+        color: var(--white);
+        padding: 70px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #374151;
+        color: #9ca3af;
+        font-size: 14px;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal {
+        background-color: var(--white);
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        padding: 40px;
+        position: relative;
+        transform: translateY(30px);
+        transition: transform 0.4s ease;
+      }
+
+      .modal-overlay.active .modal {
+        transform: translateY(0);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-light);
+      }
+
+      .modal h2 {
+        margin-bottom: 20px;
+        color: var(--primary-color);
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group label {
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 12px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 16px;
+        font-family: "Inter", sans-serif;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero-image {
+          position: relative;
+          width: 100%;
+          max-width: 100%;
+          transform: none;
+          margin-top: 50px;
+        }
+
+        .hero {
+          padding: 140px 0 80px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-buttons {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .mobile-nav-overlay {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .section {
+          padding: 70px 0;
+        }
+
+        .section-title h2 {
+          font-size: 30px;
+        }
+
+        .feature-card {
+          padding: 25px;
+        }
+
+        .testimonial-card {
+          padding: 30px 20px;
+        }
+
+        .carousel-btn.prev {
+          left: 10px;
+        }
+
+        .carousel-btn.next {
+          right: 10px;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 30px;
+        }
+
+        .pricing-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TODO: Replace placeholder brand (icon/text) with your real logo before publishing -->
+    <!-- Header & Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">
+            <i class="fas fa-gem" aria-hidden="true"></i>
+            <span>jhanmmer</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-outline" id="loginBtn">Log In</button>
+            <button class="btn btn-primary" id="signupBtn">
+              Start Free Trial
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+      <!-- Mobile Nav Overlay -->
+      <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <nav class="mobile-nav">
+          <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="mobile-nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="mobile-nav-buttons">
+            <button class="btn btn-outline" id="mobileLoginBtn">Log In</button>
+            <button class="btn btn-primary" id="mobileSignupBtn">
+              Start Free Trial
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Streamline Your Workflow with Intelligent Automation</h1>
+          <p>
+            ProdFlow helps teams of all sizes automate repetitive tasks,
+            integrate their favorite tools, and focus on what really
+            matters—creating value.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-large" id="heroSignupBtn">
+              Start Free 14-Day Trial
+            </button>
+            <button class="btn btn-outline btn-large" id="demoBtn">
+              Watch Demo
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            alt="ProdFlow Dashboard"
+            style="width: 100%; height: auto; display: block"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Powerful Features to Boost Productivity</h2>
+          <p>
+            Discover how ProdFlow transforms your workflow with intuitive
+            features designed for modern teams
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3>Smart Automation</h3>
+            <p>
+              Create custom workflows that automate repetitive tasks, saving you
+              hours every week.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+            <h3>Seamless Integrations</h3>
+            <p>
+              Connect with over 100+ tools including Slack, Notion, Google
+              Workspace, and more.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Advanced Analytics</h3>
+            <p>
+              Gain insights into team performance and workflow efficiency with
+              detailed reports.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Trusted by Teams Worldwide</h2>
+          <p>
+            See what our customers have to say about their experience with
+            ProdFlow
+          </p>
+        </div>
+
+        <div class="carousel-container">
+          <button class="carousel-btn prev" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          <div class="carousel-track" id="carouselTrack">
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                "ProdFlow has completely transformed how our team collaborates.
+                We've reduced manual work by 70% and can now focus on strategic
+                initiatives."
+              </div>
+              <div class="testimonial-author">
+                <img
+                  src="https://randomuser.me/api/portraits/women/32.jpg"
+                  alt="Sarah Chen"
+                  class="author-avatar"
+                />
+                <div class="author-info">
+                  <h4>Sarah Chen</h4>
+                  <p>Product Lead, TechCorp</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                "The automation features are incredibly powerful yet easy to
+                use. Our onboarding process went from 3 days to just a few hours
+                with ProdFlow."
+              </div>
+              <div class="testimonial-author">
+                <img
+                  src="https://randomuser.me/api/portraits/men/54.jpg"
+                  alt="Marcus Johnson"
+                  class="author-avatar"
+                />
+                <div class="author-info">
+                  <h4>Marcus Johnson</h4>
+                  <p>Operations Manager, GrowthLabs</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                "Implementation was seamless and the customer support is
+                outstanding. ProdFlow pays for itself many times over in
+                productivity gains."
+              </div>
+              <div class="testimonial-author">
+                <img
+                  src="https://randomuser.me/api/portraits/women/65.jpg"
+                  alt="Priya Sharma"
+                  class="author-avatar"
+                />
+                <div class="author-info">
+                  <h4>Priya Sharma</h4>
+                  <p>CTO, StartupXYZ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-btn next" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+
+          <div class="carousel-indicators" id="carouselIndicators">
+            <div class="indicator active" data-index="0"></div>
+            <div class="indicator" data-index="1"></div>
+            <div class="indicator" data-index="2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <h2>Simple, Transparent Pricing</h2>
+          <p>
+            Choose the plan that's right for your team. All plans include a
+            14-day free trial.
+          </p>
+        </div>
+
+        <div class="pricing-cards">
+          <div class="pricing-card">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">$19</div>
+            <div class="plan-period">per user/month</div>
+
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Up to 5 users</li>
+              <li><i class="fas fa-check"></i> Basic automation</li>
+              <li><i class="fas fa-check"></i> 10 integrations</li>
+              <li><i class="fas fa-check"></i> Email support</li>
+              <li><i class="fas fa-times"></i> Advanced analytics</li>
+            </ul>
+
+            <button class="btn btn-outline select-plan" data-plan="starter">
+              Select Plan
+            </button>
+          </div>
+
+          <div class="pricing-card popular">
+            <div class="popular-badge">MOST POPULAR</div>
+            <div class="plan-name">Professional</div>
+            <div class="plan-price">$39</div>
+            <div class="plan-period">per user/month</div>
+
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Up to 20 users</li>
+              <li><i class="fas fa-check"></i> Advanced automation</li>
+              <li><i class="fas fa-check"></i> Unlimited integrations</li>
+              <li><i class="fas fa-check"></i> Priority support</li>
+              <li><i class="fas fa-check"></i> Advanced analytics</li>
+            </ul>
+
+            <button
+              class="btn btn-primary select-plan"
+              data-plan="professional"
+            >
+              Select Plan
+            </button>
+          </div>
+
+          <div class="pricing-card">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">$69</div>
+            <div class="plan-period">per user/month</div>
+
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Unlimited users</li>
+              <li><i class="fas fa-check"></i> Custom automation</li>
+              <li><i class="fas fa-check"></i> Custom integrations</li>
+              <li><i class="fas fa-check"></i> 24/7 phone support</li>
+              <li><i class="fas fa-check"></i> Custom analytics</li>
+            </ul>
+
+            <button class="btn btn-outline select-plan" data-plan="enterprise">
+              Select Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>ProdFlow</h3>
+            <p>
+              Streamline workflows, automate tasks, and boost productivity with
+              our intelligent platform.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#">API</a></li>
+              <li><a href="#">Documentation</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Connect</h3>
+            <ul class="footer-links">
+              <li><a href="#">Twitter</a></li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">GitHub</a></li>
+              <li><a href="#">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Start Your Free Trial</h2>
+        <p>
+          Get full access to all ProdFlow features for 14 days. No credit card
+          required.
+        </p>
+
+        <form class="modal-form" id="signupForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" />
+          </div>
+
+          <div class="form-group">
+            <label for="plan">Select Plan</label>
+            <select id="plan">
+              <option value="starter">Starter - $19/user/month</option>
+              <option value="professional" selected>
+                Professional - $39/user/month
+              </option>
+              <option value="enterprise">Enterprise - $69/user/month</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Start Free Trial
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // DOM Elements
+      const signupModal = document.getElementById("signupModal");
+      const signupButtons = document.querySelectorAll(
+        "#signupBtn, #heroSignupBtn, .select-plan"
+      );
+      const modalClose = document.getElementById("modalClose");
+      const signupForm = document.getElementById("signupForm");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.querySelector(".nav-links");
+      const navButtons = document.querySelector(".nav-buttons");
+
+      // Mobile Nav Elements
+      const mobileNavOverlay = document.getElementById("mobileNavOverlay");
+      const mobileNavClose = document.getElementById("mobileNavClose");
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-links a");
+      const mobileLoginBtn = document.getElementById("mobileLoginBtn");
+      const mobileSignupBtn = document.getElementById("mobileSignupBtn");
+
+      // Carousel Elements
+      const carouselTrack = document.getElementById("carouselTrack");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const indicators = document.querySelectorAll(".indicator");
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+
+            // Only hide navLinks/navButtons if on mobile
+            if (window.innerWidth <= 768) {
+              navLinks.style.display = "none";
+              navButtons.style.display = "none";
+              mobileNavOverlay.classList.remove("active");
+              document.body.style.overflow = "auto";
+            }
+            // mark clicked link active (desktop or mobile)
+            document
+              .querySelectorAll(".nav-links a, .mobile-nav-links a")
+              .forEach((a) => a.classList.remove("active"));
+            this.classList.add("active");
+          }
+        });
+      });
+
+      // Also set active on click for nav links not handled above (defensive)
+      document
+        .querySelectorAll(".nav-links a, .mobile-nav-links a")
+        .forEach((link) => {
+          link.addEventListener("click", function () {
+            document
+              .querySelectorAll(".nav-links a, .mobile-nav-links a")
+              .forEach((a) => a.classList.remove("active"));
+            this.classList.add("active");
+          });
+        });
+
+      // Scroll-spy: highlight nav link for the section in view
+      (function () {
+        const sections = document.querySelectorAll("section[id]");
+        const links = document.querySelectorAll(
+          ".nav-links a, .mobile-nav-links a"
+        );
+
+        function setActiveNav() {
+          const scrollPos = window.scrollY + 120; // account for fixed header
+          let currentId = "";
+
+          sections.forEach((section) => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            if (scrollPos >= top && scrollPos < top + height) {
+              currentId = section.id;
+            }
+          });
+
+          links.forEach((link) => {
+            link.classList.remove("active");
+            const href = link.getAttribute("href");
+            if (href === `#${currentId}`) link.classList.add("active");
+          });
+        }
+
+        window.addEventListener("scroll", setActiveNav);
+        window.addEventListener("load", setActiveNav);
+      })();
+
+      // Modal Functions
+      function openModal() {
+        signupModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        signupModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Open modal when any signup button is clicked
+      signupButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // If it's a plan selection button, set the plan in the form
+          if (button.classList.contains("select-plan")) {
+            const plan = button.getAttribute("data-plan");
+            document.getElementById("plan").value = plan;
+          }
+          openModal();
+        });
+      });
+
+      // Close modal when X button is clicked
+      modalClose.addEventListener("click", closeModal);
+
+      // Close modal when clicking outside the modal
+      signupModal.addEventListener("click", (e) => {
+        if (e.target === signupModal) {
+          closeModal();
+        }
+      });
+
+      // Form submission
+      signupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form values
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const company = document.getElementById("company").value;
+        const plan = document.getElementById("plan").value;
+
+        // In a real app, you would send this data to your server
+        console.log("Form submitted:", { name, email, company, plan });
+
+        // Show success message
+        alert(
+          `Thanks ${name}! Your ${plan} trial has been activated. Check your email for next steps.`
+        );
+
+        // Close modal
+        closeModal();
+
+        // Reset form
+        signupForm.reset();
+      });
+
+      // Mobile menu toggle
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      mobileNavClose.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      mobileNavOverlay.addEventListener("click", (e) => {
+        if (e.target === mobileNavOverlay) {
+          mobileNavOverlay.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNavOverlay.classList.remove("active");
+          document.body.style.overflow = "auto";
+        });
+      });
+
+      // Mobile nav login/signup
+      mobileLoginBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+        document.getElementById("loginBtn").click();
+      });
+      mobileSignupBtn.addEventListener("click", () => {
+        mobileNavOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+        document.getElementById("signupBtn").click();
+      });
+
+      // Testimonials Carousel
+      let currentSlide = 0;
+      const totalSlides = document.querySelectorAll(".testimonial-card").length;
+
+      function updateCarousel() {
+        // Move the carousel track
+        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        // Update indicators
+        indicators.forEach((indicator, index) => {
+          if (index === currentSlide) {
+            indicator.classList.add("active");
+          } else {
+            indicator.classList.remove("active");
+          }
+        });
+      }
+
+      // Next button click
+      nextBtn.addEventListener("click", () => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+      });
+
+      // Previous button click
+      prevBtn.addEventListener("click", () => {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+      });
+
+      // Indicator click
+      indicators.forEach((indicator) => {
+        indicator.addEventListener("click", () => {
+          currentSlide = parseInt(indicator.getAttribute("data-index"));
+          updateCarousel();
+        });
+      });
+
+      // Auto-advance carousel every 5 seconds
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+      }, 5000);
+
+      // Add hover effects to pricing cards
+      const pricingCards = document.querySelectorAll(".pricing-card");
+      pricingCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.transform = "translateY(-10px)";
+        });
+
+        card.addEventListener("mouseleave", () => {
+          if (!card.classList.contains("popular")) {
+            card.style.transform = "translateY(0)";
+          }
+        });
+      });
+
+      // Demo button functionality
+      document.getElementById("demoBtn").addEventListener("click", () => {
+        alert(
+          "Redirecting to demo video... In a real implementation, this would open a video modal or navigate to a demo page."
+        );
+      });
+
+      // Login button functionality
+      document.getElementById("loginBtn").addEventListener("click", () => {
+        alert(
+          "Login functionality would be implemented here. Redirecting to login page..."
+        );
+      });
+
+      // Initialize carousel
+      updateCarousel();
+    </script>
+  </body>
+</html>
